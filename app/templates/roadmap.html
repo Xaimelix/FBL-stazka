@@ -1,0 +1,387 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:var(--font-sans);color:var(--color-text-primary);padding:1.5rem 0}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.sec{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:999px;border:0.5px solid}
+.am{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
+.gr{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+.bl{background:#E6F1FB;color:#185FA5;border-color:#B5D4F4}
+.pu{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.pk{background:#FBEAF0;color:#993556;border-color:#F4C0D1}
+.gy{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-tertiary)}
+.tl{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:.875rem 0}
+
+/* phase tabs */
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.ptab{font-size:12px;padding:5px 13px;border:0.5px solid var(--color-border-secondary);border-radius:999px;background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.ptab.on{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);font-weight:500}
+
+/* timeline grid */
+.tl-grid{display:grid;grid-template-columns:130px 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.tl-head{display:grid;grid-column:2;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tl-qrow{display:contents}
+.tl-label{padding:10px 12px;font-size:12px;font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary);border-right:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);display:flex;flex-direction:column;gap:3px}
+.tl-label:last-of-type{border-bottom:none}
+.tl-label .lbl-period{font-size:10px;color:var(--color-text-tertiary);font-weight:400}
+.tl-cells{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid var(--color-border-tertiary)}
+.tl-cells:last-child{border-bottom:none}
+.tl-cell{padding:8px 10px;border-right:0.5px solid var(--color-border-tertiary);min-height:52px;display:flex;flex-direction:column;gap:5px}
+.tl-cell:last-child{border-right:none}
+.tl-qhead{padding:7px 10px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-right:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.tl-qhead:last-child{border-right:none}
+.bar{height:20px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:500;white-space:nowrap;cursor:pointer;transition:opacity .15s}
+.bar:hover{opacity:.8}
+.bar-am{background:#FAEEDA;color:#854F0B;border:0.5px solid #FAC775}
+.bar-gr{background:#EAF3DE;color:#3B6D11;border:0.5px solid #C0DD97}
+.bar-bl{background:#E6F1FB;color:#185FA5;border:0.5px solid #B5D4F4}
+.bar-pu{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC}
+.bar-pk{background:#FBEAF0;color:#993556;border:0.5px solid #F4C0D1}
+.bar-tl{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5}
+.bar-gy{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+.bar.span2{grid-column:span 2}
+
+/* detail panel */
+.detail{margin-top:1rem;padding:1rem 1.25rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);display:none}
+.detail.show{display:block}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:12px}
+.detail-title{font-size:14px;font-weight:500}
+.detail-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 10px;text-align:center}
+.kpi-val{font-size:16px;font-weight:500}
+.kpi-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+
+/* legend */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* phase summary cards */
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:1.25rem}
+.ph-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s}
+.ph-card:hover{border-color:var(--color-border-primary)}
+.ph-card.sel{border-width:1.5px;border-color:#EF9F27}
+.ph-num{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.ph-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.ph-period{font-size:11px;color:var(--color-text-secondary);margin-bottom:8px}
+.ph-chips{display:flex;gap:5px;flex-wrap:wrap}
+
+/* risks */
+.risk-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.risk-row:last-child{border-bottom:none}
+.risk-level{width:44px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.risk-high{background:#FCEBEB;color:#A32D2D;border:0.5px solid #F09595}
+.risk-med{background:#FAEEDA;color:#854F0B;border:0.5px solid #FAC775}
+.risk-low{background:#EAF3DE;color:#3B6D11;border:0.5px solid #C0DD97}
+.risk-body{flex:1}
+.risk-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.risk-mit{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+
+/* view toggle */
+.view-row{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.view-btn{font-size:12px;padding:5px 13px;border:0.5px solid var(--color-border-secondary);border-radius:999px;background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.view-btn.on{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+.view-group{display:flex;gap:6px}
+</style>
+
+<div class="root">
+<h2 class="sr-only">Дорожная карта обновления стажёрской программы «Новые герои» T2 на 2026–2028 годы: три фазы, инициативы по кварталам, KPI и риски</h2>
+
+<!-- summary stats -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem">
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center"><div style="font-size:22px;font-weight:500">3</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">фазы развития</div></div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center"><div style="font-size:22px;font-weight:500">18</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">инициатив</div></div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center"><div style="font-size:22px;font-weight:500;color:#854F0B">Q3'26</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">старт фазы 2</div></div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center"><div style="font-size:22px;font-weight:500;color:#3B6D11">200+</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">стажёров к 2028</div></div>
+</div>
+
+<!-- view toggle -->
+<div class="view-row">
+  <div style="font-size:13px;font-weight:500">Дорожная карта 2026–2028</div>
+  <div class="view-group">
+    <button class="view-btn on" onclick="setView('timeline',this)"><i class="ti ti-layout-columns" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Таймлайн</button>
+    <button class="view-btn" onclick="setView('phases',this)"><i class="ti ti-layers-intersect" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Фазы</button>
+    <button class="view-btn" onclick="setView('risks',this)"><i class="ti ti-alert-triangle" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Риски</button>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:#FAEEDA;border:0.5px solid #FAC775"></div>Продукт / геймификация</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#E6F1FB;border:0.5px solid #B5D4F4"></div>IT / платформа</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#EAF3DE;border:0.5px solid #C0DD97"></div>Люди / наставники</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#EEEDFE;border:0.5px solid #AFA9EC"></div>Аналитика / данные</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#FBEAF0;border:0.5px solid #F4C0D1"></div>Масштаб / рост</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#E1F5EE;border:0.5px solid #5DCAA5"></div>Партнёрства</div>
+</div>
+
+<!-- DETAIL PANEL (shared) -->
+<div id="detail-panel" class="detail"></div>
+
+<!-- ── VIEW: TIMELINE ── -->
+<div id="view-timeline">
+  <div class="tl-grid">
+    <!-- header -->
+    <div style="background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);border-right:0.5px solid var(--color-border-tertiary);padding:7px 12px;font-size:11px;font-weight:500;color:var(--color-text-tertiary)">Направление</div>
+    <div class="tl-head" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tl-qhead">Q3 2026</div>
+      <div class="tl-qhead">Q4 2026</div>
+      <div class="tl-qhead">Q1–Q2 2027</div>
+      <div class="tl-qhead">Q3–Q4 2027 / 2028</div>
+    </div>
+
+    <!-- row 1: продукт -->
+    <div class="tl-label"><span>Продукт</span><span class="lbl-period">геймификация</span></div>
+    <div class="tl-cells">
+      <div class="tl-cell">
+        <div class="bar bar-am" onclick="showDetail('badges')">Система достижений</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-am" onclick="showDetail('badges')">24 бейджа</div>
+        <div class="bar bar-am" onclick="showDetail('sprint')">Спринт-квесты</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-am" onclick="showDetail('sprint')">Спринт-квесты</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-am" onclick="showDetail('ai')">ИИ-персонализация</div>
+        <div class="bar bar-am" onclick="showDetail('mobile')">Мобильное приложение</div>
+      </div>
+    </div>
+
+    <!-- row 2: IT -->
+    <div class="tl-label"><span>IT-платформа</span><span class="lbl-period">инфраструктура</span></div>
+    <div class="tl-cells">
+      <div class="tl-cell">
+        <div class="bar bar-bl" onclick="showDetail('profile')">Профиль стажёра</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-bl" onclick="showDetail('lbtech')">Анонимный лидерборд</div>
+        <div class="bar bar-bl" onclick="showDetail('notify')">Push-уведомления</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-bl" onclick="showDetail('api')">Open API для HR</div>
+        <div class="bar bar-bl" onclick="showDetail('analytics')">Дашборд аналитики</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-bl" onclick="showDetail('integ')">Интеграция с HR-системой</div>
+      </div>
+    </div>
+
+    <!-- row 3: люди -->
+    <div class="tl-label"><span>Люди</span><span class="lbl-period">наставники, HR</span></div>
+    <div class="tl-cells">
+      <div class="tl-cell">
+        <div class="bar bar-gr" onclick="showDetail('curator')">Куратор для стажёров</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-gr" onclick="showDetail('curator')">Куратор для стажёров</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-gr" onclick="showDetail('curator')">Куратор для стажёров</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-gr" onclick="showDetail('community')">Сообщество стажёров</div>
+        <div class="bar bar-gr" onclick="showDetail('leaderPrize')">1 место лидерборда</div>
+      </div>
+    </div>
+
+    <!-- row 4: аналитика -->
+    <div class="tl-label"><span>Аналитика</span><span class="lbl-period">данные, KPI</span></div>
+    <div class="tl-cells">
+      <div class="tl-cell">
+        <div class="bar bar-pu" onclick="showDetail('baseline')">Базовые метрики</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-pu" onclick="showDetail('analytics')">Дашборд аналитики</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-pu" onclick="showDetail('analytics')">Дашборд аналитики</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-pu" onclick="showDetail('analytics')">Дашборд аналитики</div>
+      </div>
+    </div>
+
+    <!-- row 5: масштаб -->
+    <div class="tl-label" style="border-bottom:none"><span>Масштаб</span><span class="lbl-period">рост, партнёрства</span></div>
+    <div class="tl-cells" style="border-bottom:none">
+      <div class="tl-cell"></div>
+      <div class="tl-cell"></div>
+      <div class="tl-cell">
+        <div class="bar bar-tl" onclick="showDetail('univ')">+2 вуза-партнёра</div>
+      </div>
+      <div class="tl-cell">
+        <div class="bar bar-tl" onclick="showDetail('extern')">Внешние партнёрства</div>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:8px;text-align:right">Нажмите на любой элемент для подробностей</div>
+</div>
+
+<!-- ── VIEW: PHASES ── -->
+<div id="view-phases" style="display:none">
+  <div class="phase-grid">
+    <div class="ph-card sel" id="ph1" onclick="selectPhase(1)">
+      <div class="ph-num">Фаза 1</div>
+      <div class="ph-title">Фундамент HeroPath</div>
+      <div class="ph-period"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Q3–Q4 2026</div>
+      <div class="ph-chips">
+        <span class="pill am">Геймификация</span>
+        <span class="pill bl">Платформа</span>
+        <span class="pill gr">Менторы</span>
+      </div>
+    </div>
+    <div class="ph-card" id="ph2" onclick="selectPhase(2)">
+      <div class="ph-num">Фаза 2</div>
+      <div class="ph-title">Масштабирование</div>
+      <div class="ph-period"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Q1–Q2 2027</div>
+      <div class="ph-chips">
+        <span class="pill pu">Аналитика</span>
+        <span class="pill gr">Критерии</span>
+        <span class="pill tl">Вузы</span>
+      </div>
+    </div>
+    <div class="ph-card" id="ph3" onclick="selectPhase(3)">
+      <div class="ph-num">Фаза 3</div>
+      <div class="ph-title">Экосистема талантов</div>
+      <div class="ph-period"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> Q3 2027 — 2028</div>
+      <div class="ph-chips">
+        <span class="pill am">ИИ</span>
+        <span class="pill gr">Сообщество</span>
+        <span class="pill tl">Партнёрства</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="phase-detail" class="card"></div>
+</div>
+
+<!-- ── VIEW: RISKS ── -->
+<div id="view-risks" style="display:none">
+  <div class="card" style="margin-bottom:10px">
+    <div class="sec">Ключевые риски и митигация</div>
+    <div class="risk-row">
+      <div class="risk-level risk-high">Высокий</div>
+      <div class="risk-body">
+        <div class="risk-name">Перегрузка наставников при двухуровневой системе</div>
+        <div class="risk-mit">Митигация: закрепление кураторов по потокам, ограничение нагрузки до 3 стажёров на куратора, ежемесячная сверка загрузки с HR.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-level risk-high">Высокий</div>
+      <div class="risk-body">
+        <div class="risk-name">Снижение конверсии в штат продолжится</div>
+        <div class="risk-mit">Митигация: единый дашборд HR, регулярные интервьющие с участниками и план удержания по каждому потоку. Цель: вернуть конверсию к уровню до обновления +5% к Q2 2027.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-level risk-med">Средний</div>
+      <div class="risk-body">
+        <div class="risk-name">Геймификация воспринимается как «несерьёзная»</div>
+        <div class="risk-mit">Митигация: позиционировать как «профессиональный трек», не «игру» — система достижений привязана к реальным компетенциям, бейджи видны HR. Пилот с фокус‑группой до запуска.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-level risk-med">Средний</div>
+      <div class="risk-body">
+        <div class="risk-name">Технический долг при быстром масштабировании платформы</div>
+        <div class="risk-mit">Митигация: модульная архитектура с фазы 1, open API для интеграции с HR-системами, ревью архитектуры перед фазой 3.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-level risk-med">Средний</div>
+      <div class="risk-body">
+        <div class="risk-name">Нехватка квалифицированных кандидатов по направлениям</div>
+        <div class="risk-mit">Митигация: расширение партнёрств с вузами (+2 к 2027), участие в студенческих конференциях и активность сообщества стажёров.</div>
+      </div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-level risk-low">Низкий</div>
+      <div class="risk-body">
+        <div class="risk-name">Стажёры «застревают» на уровне 1 и не переходят</div>
+        <div class="risk-mit">Митигация: прозрачные критерии перехода с недели 1, ежемесячный чекин с ментором по прогрессу, автонапоминания в платформе.</div>
+      </div>
+    </div>
+    <div class="risk-row" style="border-bottom:none">
+      <div class="risk-level risk-low">Низкий</div>
+      <div class="risk-body">
+        <div class="risk-name">Недостаточная активность сообщества участников</div>
+        <div class="risk-mit">Митигация: календарь встреч, модерация закрытого чата и вовлечение кураторов в ежемесячные активности.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec">Целевые KPI дорожной карты</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#3B6D11">+20%</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">конверсия в штат к Q2'27</div></div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#854F0B">97%+</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">NPS программы</div></div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#185FA5">70%</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">переходят на Ур.2</div></div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#3C3489">+2</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">вуза-партнёра к 2027</div></div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center"><div style="font-size:18px;font-weight:500;color:#085041">−30%</div><div style="font-size:10px;color:var(--color-text-secondary);margin-top:2px">стоимость найма</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+var details = {
+  badges: {title:'Бейджи — достижения',pills:['Продукт','Q4 2026'],body:'Достижения в виде бейджей: отображаются в профиле участника, открываются за ключевые активности и проекты. Бейджи помогают HR и наставникам быстро оценить опыт кандидата.',kpis:[{v:'24',l:'макс. бейджей'},{v:'6',l:'категорий'},{v:'Публично',l:'в профиле'}]},
+  sprint: {title:'Спринт-квесты',pills:['Продукт','Q4 2026'],body:'Еженедельные короткие задания с дедлайном и наградой. Поддерживают вовлечённость между крупными проектами. Генерируются HR-командой и наставниками по направлениям.',kpis:[{v:'1/нед.',l:'частота'},{v:'+баллы',l:'за квест'},{v:'48ч',l:'дедлайн'}]},
+  leaderPrize: {title:'1 место лидерборда',pills:['Люди','Q3–Q4 2027 / 2028'],body:'Награда за 1 место в лидерборде: неформальная активность с начальником. Механика мотивирует участников держать высокий темп и вовлечённость.',kpis:[{v:'1 место',l:'в лидерборде'},{v:'Неформальная',l:'активность'},{v:'Q3–Q4',l:'2027 / 2028'}]},
+  ai: {title:'ИИ для скрининга резюме',pills:['IT','Q1 2027'],body:'Модель ИИ для автоматического предварительного скрининга резюме: ранжирование по совпадению навыков, релевантности проектов и риску ухода. Результат — подсказка для HR при отборе в штат.',kpis:[{v:'ML-пайплайн',l:'скрининг'},{v:'Q1 2027',l:'пилот'},{v:'HR-ассист',l:'интеграция'}]},
+  mobile: {title:'Мобильное приложение',pills:['Продукт','2028'],body:'Нативное мобильное приложение HeroPath для iOS/Android. Уведомления о дедлайнах, быстрый доступ к профилю, просмотр лидерборда и квестов. Ключевой канал удержания.',kpis:[{v:'iOS + Android',l:'платформы'},{v:'Push',l:'уведомления'},{v:'2028',l:'релиз'}]},
+  profile: {title:'Профиль участника',pills:['IT','Q3 2026'],body:'Единый цифровой профиль: достижения, бейджи, история задач, оценка ментора и навыки по направлению. Доступен HR и наставнику — база для принятия решений о переходе внутри программы.',kpis:[{v:'1 профиль',l:'на участника'},{v:'5 блоков',l:'данных'},{v:'HR-доступ',l:'в реальном времени'}]},
+  lbtech: {title:'Анонимный лидерборд',pills:['IT','Q4 2026'],body:'Живой лидерборд с обновлением раз в неделю. Фильтрация по направлениям, когортам и периодам. Отображение своей позиции относительно топа. Отдельный вид для наставников.',kpis:[{v:'Еженед.',l:'обновление'},{v:'4 фильтра',l:'по направлению'},{v:'Ноябрь 2026',l:'запуск'}]},
+  notify: {title:'Push-уведомления',pills:['IT','Q4 2026'],body:'Система уведомлений: напоминания о дедлайнах квестов, поздравления с бейджами, анонсы новых воркшопов. Контроль частоты — не более 3 пушей в неделю на участника.',kpis:[{v:'≤3/нед.',l:'на участника'},{v:'4 типа',l:'событий'},{v:'+18%',l:'открываемость'}]},
+  api: {title:'Open API / интеграция',pills:['IT','Q1 2027'],body:'Интерфейсы для интеграции данных профилей и достижений с внутренними HR-системами T2. Позволяет HR учитывать результаты программы при принятии решений о найме.',kpis:[{v:'REST API',l:'протокол'},{v:'Q1 2027',l:'запуск'},{v:'HR-система',l:'интеграция'}]},
+  analytics: {title:'Дашборд аналитики',pills:['IT','Q2 2027'],body:'Дашборд для HR: воронка участников, конверсия в штат по когортам, активность по направлениям, тепловая карта активности, раннее обнаружение оттока.',kpis:[{v:'10+ метрик',l:'в дашборде'},{v:'Когорты',l:'по кварталам'},{v:'Ежедн.',l:'обновление'}]},
+  integ: {title:'Интеграция с HR-системой',pills:['IT','2027–2028'],body:'Двусторонняя интеграция: достижения и профили отражаются в личном кабинете сотрудника после конвертации в штат. Сохранение истории программы как части карьерного профиля.',kpis:[{v:'2-сторонняя',l:'синхронизация'},{v:'2028',l:'полный запуск'}]},
+  curator: {title:'Куратор для стажёров',pills:['Люди','Q3 2026 — 2028'],body:'За каждым потоком закрепляется куратор: помогает по программе, координирует активность, проводит регулярные встречи и помогает HR отслеживать прогресс участников.',kpis:[{v:'1 куратор',l:'на поток'},{v:'Ежемес.',l:'встречи'},{v:'≤3',l:'участника в активном сопровождении'}]},
+  community: {title:'Сообщество стажёров',pills:['Люди','2028'],body:'Сообщество участников программы: закрытый чат и регулярные встречи. Формат помогает обмену опытом и поддерживает вовлечённость между этапами программы.',kpis:[{v:'Закрытый чат',l:'коммуникация'},{v:'Встречи',l:'регулярно'},{v:'2028',l:'развитие'}]},
+  baseline: {title:'Базовые метрики',pills:['Аналитика','Q3 2026'],body:'Фиксация стартового состояния: конверсия в штат (текущая), NPS 95%+, 130 квотных участников, распределение оттока по месяцам. База для оценки эффективности фаз 2 и 3.',kpis:[{v:'8+ метрик',l:'baseline'},{v:'Q3 2026',l:'дата фиксации'},{v:'Ежемес.',l:'мониторинг'}]},
+  univ: {title:'+2 вуза-партнёра',pills:['Партнёрства','Q1 2027'],body:'Расширение партнёрской сети: +2 вуза по приоритетным регионам и направлениям (IT, аналитика, телеком). Формат: кейс-чемпионаты → проектные мастерские → отбор на программу.',kpis:[{v:'+2 вуза',l:'к 2027'},{v:'Приоритет',l:'IT и аналитика'},{v:'Воронка',l:'чемпионат→программа'}]},
+  extern: {title:'Внешние партнёрства',pills:['Партнёрства','2027–2028'],body:'Пилот межотраслевых стажировок: ротация участников в партнёрские компании (tech, fintech). Усиление ценностного предложения программы и уникальность T2 как работодателя.',kpis:[{v:'Пилот',l:'2–3 компании'},{v:'Ротация',l:'1–2 мес.'},{v:'2028',l:'первый цикл'}]}
+};
+
+var phaseDetails = {
+  1: {title:'Фаза 1 — Фундамент HeroPath',period:'Q3–Q4 2026',body:'Главная цель — заложить технический и продуктовый фундамент до конца 2026 года. Запускаем систему достижений, спринт-квесты и цифровой профиль участника.',kpis:[{v:'Q3 2026',l:'старт фазы'},{v:'Бейджи + профиль',l:'MVP'},{v:'Q4 2026',l:'стабилизация'}]},
+  2: {title:'Фаза 2 — Масштабирование',period:'Q1–Q2 2027',body:'Усиливаем аналитику через HR-дашборд и расширяем воронку входа за счёт новых вузов-партнёров. В сопровождении потоков участвуют кураторы.',kpis:[{v:'+20%',l:'конверсия в штат'},{v:'+2',l:'вуза-партнёра'},{v:'Куратор',l:'на поток'}]},
+  3: {title:'Фаза 3 — Экосистема талантов',period:'Q3 2027 — 2028',body:'Программа развивается в устойчивую экосистему: мобильное приложение, ИИ для HR, сообщество стажёров и внешние партнёрства.',kpis:[{v:'ИИ',l:'скрининг резюме'},{v:'Сообщество',l:'стажёров'},{v:'Партнёрства',l:'внешние'}]}
+};
+
+function showDetail(key) {
+  var d = details[key];
+  if (!d) return;
+  var panel = document.getElementById('detail-panel');
+  var kpiHtml = d.kpis ? d.kpis.map(function(k){return '<div class="kpi"><div class="kpi-val">'+k.v+'</div><div class="kpi-lbl">'+k.l+'</div></div>';}).join('') : '';
+  panel.innerHTML = '<div class="detail-head"><div><div class="detail-title">'+d.title+'</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">'+d.pills.map(function(p){return '<span class="pill am">'+p+'</span>';}).join('')+'</div></div><button onclick="document.getElementById(\'detail-panel\').className=\'detail\'" style="font-size:18px;background:transparent;border:none;cursor:pointer;color:var(--color-text-secondary);line-height:1">×</button></div><div class="detail-body">'+d.body+'</div>'+(kpiHtml?'<div class="kpi-row">'+kpiHtml+'</div>':'');
+  panel.className = 'detail show';
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function selectPhase(n) {
+  [1,2,3].forEach(function(i){
+    document.getElementById('ph'+i).classList.toggle('sel', i===n);
+  });
+  var d = phaseDetails[n];
+  var panel = document.getElementById('phase-detail');
+  var kpiHtml = d.kpis.map(function(k){return '<div class="kpi"><div class="kpi-val">'+k.v+'</div><div class="kpi-lbl">'+k.l+'</div></div>';}).join('');
+  panel.innerHTML = '<div style="font-size:14px;font-weight:500;margin-bottom:4px">'+d.title+'</div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px"><i class="ti ti-calendar" style="font-size:11px" aria-hidden="true"></i> '+d.period+'</div><div style="font-size:12px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:10px">'+d.body+'</div><div class="kpi-row">'+kpiHtml+'</div>';
+}
+selectPhase(1);
+
+function setView(v, el) {
+  document.querySelectorAll('.view-btn').forEach(function(b){b.classList.remove('on')});
+  el.classList.add('on');
+  document.getElementById('view-timeline').style.display = v==='timeline' ? '' : 'none';
+  document.getElementById('view-phases').style.display = v==='phases' ? '' : 'none';
+  document.getElementById('view-risks').style.display = v==='risks' ? '' : 'none';
+  document.getElementById('detail-panel').className = 'detail';
+}
+</script>

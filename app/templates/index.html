@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Т2 | Новые герои{% endblock %}
+
+{% block meta_description %}Лендинг программы стажировки Т2 «Новые герои»: вводные, этапы отбора, условия и преимущества.{% endblock %}
+
+{% block content %}
+<main class="page-shell t2-page">
+  <section class="hero hero-t2">
+    <header class="topbar topbar-t2">
+      <a class="brand brand-t2" href="#top" aria-label="Т2 новые герои">
+        <span class="brand-chip"></span>
+        <span class="brand-text">t2</span>
+      </a>
+      <nav class="nav nav-t2">
+        <a href="#about">О стажировке</a>
+        <a href="#stages">Этапы</a>
+        <a href="#program">Программа</a>
+        <a href="#benefits">Что потом</a>
+        <a href="#conditions">Условия</a>
+        <a href="#directions">Направления</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+    </header>
+
+    <div class="hero-board" id="top">
+      <div class="hero-image hero-image-large">
+        <div class="art-signal art-signal-left"></div>
+        <div class="art-signal art-signal-right"></div>
+        <div class="art-hand"></div>
+        <div class="art-phone"></div>
+      </div>
+      <div class="hero-side-stack">
+        <div class="hero-tile hero-tile-dark"></div>
+        <div class="hero-tile hero-tile-cyan"></div>
+      </div>
+
+      <div class="hero-banner">
+        <div>
+          <h1>Стань новым героем Т2</h1>
+          <p>Все о том, как стать частью нашей команды через обновленную программу стажировки.</p>
+        </div>
+        <a class="button button-cream" href="#apply">Подать заявку</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-split" id="about">
+    <article class="panel panel-light panel-copy">
+      <h2>Твое обучение будет комплексным</h2>
+      <a class="button button-lime" href="#apply">Подать заявку</a>
+    </article>
+    <article class="panel panel-illustration">
+      <div class="work-laptop"></div>
+      <div class="work-person"></div>
+      <div class="work-chair"></div>
+      <div class="work-table"></div>
+    </article>
+  </section>
+
+  <section class="section cards-grid three-cards" id="program">
+    <article class="info-card">
+      <div class="icon icon-user"></div>
+      <h3>Постоянный контакт с куратором</h3>
+      <p>Стажировка будет проходить под руководством куратора. Его задача — обучать, помогать и направлять.</p>
+    </article>
+    <article class="info-card">
+      <div class="icon icon-list"></div>
+      <h3>Сообщество участников программ Т2</h3>
+      <p>Ты будешь в кругу ребят котороые постоянно развиваются на программах вместе с Т2. Обещаем — будет интересно!</p>
+    </article>
+    <article class="info-card">
+      <div class="icon icon-pencil"></div>
+      <h3>Прозрачный прогресс</h3>
+      <p>Все твои достижения будут учитыватся на платфоррме и отобржатся в профиле стажера.</p>
+    </article>
+  </section>
+
+  <section class="section section-split section-join" id="conditions">
+    <article class="panel panel-light panel-conditions">
+      <h2>Узнаешь себя? Присоединяйся!</h2>
+      <ul class="conditions-list">
+        <li>Ты студент 3-4 курса бакалавриата, 1-2 курса магистратуры или выпускник 2025 года</li>
+        <li>Твой профиль — математика, телеком, IT, аналитика, финансы, маркетинг, физика, радиотехника, менеджмент или информационно-телекоммуникационные системы и сети</li>
+        <li>Ты готов работать от 20 часов в офисе</li>
+      </ul>
+      <a class="button button-lime" href="#apply">Подать заявку</a>
+    </article>
+    <article class="panel panel-illustration panel-illustration-alt">
+      <div class="board-window"></div>
+      <div class="board-sticker board-sticker-left"></div>
+      <div class="board-sticker board-sticker-right"></div>
+      <div class="board-person"></div>
+      <div class="board-marker"></div>
+    </article>
+  </section>
+
+  <section class="section" id="stages">
+    <div class="section-heading section-heading-wide">
+      <h2>Стажировка включает 2 ступени</h2>
+    </div>
+    <div class="stages-grid">
+      <article class="stage-card stage-card-light">
+        <div class="stage-head"><span class="stage-number stage-number-cyan">1</span><h3>Базовая</h3></div>
+        <div class="stage-body">
+          <div class="stage-subcard">
+            <h4>Знакомство</h4>
+            <p>Вводный блок, адаптация и погружение в команду и процессы.</p>
+          </div>
+          <div class="stage-subcard">
+            <h4>Первые задачи</h4>
+            <p>Практика на реальных кейсах с поддержкой куратора и команды.</p>
+          </div>
+        </div>
+      </article>
+      <article class="stage-card stage-card-cyan">
+        <div class="stage-head"><span class="stage-number stage-number-white">2</span><h3>Продвинутая</h3></div>
+        <div class="stage-body stage-body-compact">
+          <p>Переход к самостоятельному выполнению задач, расширение зоны ответственности и финальный разбор результатов.</p>
+          <div class="stage-meta-grid">
+            <div class="stage-meta-card">
+              <span>Уровень стажера</span>
+              <strong>Junior+</strong>
+            </div>
+            <div class="stage-meta-card">
+              <span>Индивидуальный проект</span>
+              <strong>Финальная защита</strong>
+            </div>
+          </div>
+          <div class="mini-panel-row">
+            <div class="mini-panel">Командная работа</div>
+            <div class="mini-panel">Развитие навыков</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-split section-work" id="work">
+    <article class="panel panel-dark panel-work-overview">
+      <span class="contact-kicker">Что будет в работе</span>
+      <h2>С чем будет работать стажер</h2>
+      <p>
+        Стажер будет погружаться в реальные процессы команды Т2: работать с данными,
+        задачами от бизнеса, внутренними сервисами и учебной платформой, а также
+        участвовать в подготовке материалов и разборе результатов.
+      </p>
+      <div class="tag-list tag-list-dark">
+        <span>Данные клиентов</span><span>Бизнес-задачи</span><span>Командные задачи</span><span>Level Up</span>
+      </div>
+    </article>
+
+    <article class="panel panel-light panel-work-cards">
+      <div class="work-detail-grid">
+        <div class="work-detail-card">
+          <h3>Аналитика и отчеты</h3>
+          <p>Своды, метрики, таблицы, оценка гипотез и поиск инсайтов по проектам.</p>
+        </div>
+        <div class="work-detail-card">
+          <h3>Проектные задачи</h3>
+          <p>Подготовка материалов, участие в обсуждениях и выполнение задач по направлению.</p>
+        </div>
+        <div class="work-detail-card">
+          <h3>Внутренние инструменты</h3>
+          <p>CRM, рабочие доски, документы, презентации и сервисы командной работы.</p>
+        </div>
+        <div class="work-detail-card">
+          <h3>Обучение и обратная связь</h3>
+          <p>Материалы Level Up, разборы с куратором, доработка решений и рост по треку.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section lime-band" id="benefits">
+    <div class="section-heading section-heading-wide section-heading-dark">
+      <h2>Что тебя ждет</h2>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <div class="benefit-icon benefit-icon-star"></div>
+        <h3>Реальные бизнес-задачи</h3>
+        <p>С первого дня стажировки ты будешь работать над значимыми проектами и реальными задачами, поэтому быстро погрузишься в специфику отрасли и освоишь необходимые навыки.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon benefit-icon-flame"></div>
+        <h3>Чуткие коллеги</h3>
+        <p>Тебя будет поддерживать опытный куратор и команда экспертов, к каждому из которых можно обратиться за поддержкой или просто пообщаться.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon benefit-icon-like"></div>
+        <h3>Лучшие условия</h3>
+        <p>На время учебы — гибкий график. У тебя будет официальное трудоустройство с зарплатой и страховкой, а еще оплачиваемая сотовая связь Т2.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon benefit-icon-chat"></div>
+        <h3>Свободная атмосфера</h3>
+        <p>Друг с другом на «ты», поддерживаем коллег, ценим комфорт и свободу в работе, чтобы каждый мог раскрывать свои идеи.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-split section-bottom" id="directions">
+    <article class="panel panel-dark panel-directions">
+      <h2>Направления и роли</h2>
+      <div class="tag-list">
+        <span>Математика</span><span>Телеком</span><span>IT</span><span>Аналитика</span><span>Финансы</span><span>Маркетинг</span><span>Физика</span><span>Радиотехника</span><span>Менеджмент</span><span>ИТ-сети</span>
+      </div>
+    </article>
+    <article class="panel panel-light panel-reviews" id="reviews">
+      <h2>Отзывы</h2>
+      <blockquote>
+        «Стажировка помогает быстро войти в команду и почувствовать, как устроена реальная работа в T2.»
+      </blockquote>
+      <blockquote>
+        «Сильный кураторский блок и много практики — именно то, что нужно для старта карьеры.»
+      </blockquote>
+    </article>
+  </section>
+
+  <section class="section section-contact" id="apply">
+    <div>
+      <span class="contact-kicker">Готов подать заявку?</span>
+      <h2>Оставь заявку и перейди к следующему этапу отбора.</h2>
+    </div>
+    <a class="button button-primary button-primary-large" href="mailto:hello@example.com">Подать заявку</a>
+  </section>
+</main>
+{% endblock %}
